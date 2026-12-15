@@ -17,34 +17,42 @@
 <section><div class="wrap">
 <div class="choices" style="margin-top:0"><button id="mBefore" class="right">I'm taking this BEFORE</button><button id="mAfter">I'm taking this AFTER</button></div>
 <div id="quiz" class="grid"></div>
-<p><button class="btn" id="submit">See my score</button></p>
+<p><button class="btn" id="submit">See my score</button> <button class="btn ghost" id="reset">New tester? Start over</button></p>
 <div class="card reveal" id="result"></div>
 </div></section>
 <script>
 const Q=[
-{q:"What does NIL stand for?",o:["National Income License","Name, Image and Likeness","New Investment League"],a:1},
-{q:"Who pays an athlete in an NIL deal?",o:["Third parties like brands and collectives","The NCAA","Only the athlete's own school"],a:0},
-{q:"Since July 2025, what is \"revenue sharing\"?",o:["Players splitting ticket sales with each other","Schools paying athletes directly, up to a cap","Conferences paying the NCAA"],a:1},
-{q:"About how much could a school share with athletes in 2025-26?",o:["$2 million","$20.5 million","$200 million"],a:1},
-{q:"Since 2024, can an athlete transfer more than once and play right away?",o:["Yes, if academically eligible","No, never","Only seniors"],a:0},
+{q:"What is the difference between NIL and revenue sharing?",o:["They are the same thing","NIL is paid by outside brands and collectives; revenue sharing is paid by the school itself","NIL is paid by the NCAA; revenue sharing is paid by fans"],a:1},
+{q:"Why did Caleb Williams leave Oklahoma for USC in 2022?",o:["A bigger NIL deal","To be closer to home","He followed his head coach, Lincoln Riley"],a:2},
+{q:"What reason did Nico Iamaleava give for transferring to UCLA?",o:["More playing time","To be closer to family","UCLA offered more NIL money"],a:1},
+{q:"What did Zach Edey do during the NIL era?",o:["Stayed at Purdue all four seasons","Transferred twice for bigger NIL deals","Left for the NBA after one year"],a:0},
+{q:"When football players transfer UP to a power-conference school, what usually happens?",o:["Most become starters right away","Most play in fewer games than before","Most get bigger roles and more snaps"],a:1},
 {q:"About what share of D-I men's basketball players who entered the portal in 2025-26 never played at another NCAA school?",o:["About 3%","About 29%","About 75%"],a:1},
-{q:"Which best describes why players transfer?",o:["Almost always money","Never money","A mix: money, coaches, playing time, home"],a:2}
+{q:"Since 2024, can an athlete transfer more than once and play right away?",o:["Yes, if academically eligible","No, they must sit out a year","Only if their coach leaves"],a:0},
+{q:"Which best describes why players transfer?",o:["Almost always money","Never money","A mix: money, coaches, playing time, home and family"],a:2}
 ];
 let mode="before";
 const bB=document.getElementById("mBefore"),bA=document.getElementById("mAfter");
 bB.onclick=()=>{mode="before";bB.classList.add("right");bA.classList.remove("right")};
 bA.onclick=()=>{mode="after";bA.classList.add("right");bB.classList.remove("right")};
-document.getElementById("quiz").innerHTML=Q.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b>${x.o.map((o,j)=>`<label style="display:block;margin:.3rem 0"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("");
+const quiz=document.getElementById("quiz");
+function draw(){quiz.innerHTML=Q.map((x,i)=>`<div class="card"><b>${i+1}. ${x.q}</b>${x.o.map((o,j)=>`<label style="display:block;margin:.3rem 0"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")}
+draw();
 document.getElementById("submit").onclick=()=>{
  let s=0;Q.forEach((x,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);if(c&&+c.value===x.a)s++});
- localStorage.setItem("tcg_"+mode,s);
- const b=localStorage.getItem("tcg_before"),a=localStorage.getItem("tcg_after");
+ localStorage.setItem("tcg2_"+mode,s);
+ const b=localStorage.getItem("tcg2_before"),a=localStorage.getItem("tcg2_after");
  let msg=`<h3>You got ${s} / ${Q.length} (${mode})</h3>`;
- if(b!==null&&a!==null)msg+=`<p>Before: <b>${b}</b> → After: <b>${a}</b> (${a-b>=0?"+":""}${a-b})</p>`;
- else if(mode==="before")msg+=`<p>Now explore <a href="learn.html">the basics</a>, <a href="data.html">the numbers</a> and <a href="cases.html">the real cases</a>, then come back and take it again as AFTER.</p>`;
- msg+=`<p class="src">Answers: ${Q.map((x,i)=>(i+1)+". "+x.o[x.a]).join(" · ")}</p>`;
+ if(mode==="before"){
+  msg+=`<p>Answers stay hidden until your AFTER quiz. Now explore <a href="learn.html">NIL &amp; the Portal</a>, <a href="data.html">The Numbers</a> and <a href="cases.html">Money vs. Loyalty</a>, then come back and take it again as AFTER.</p>`;
+  draw();
+ } else {
+  if(b!==null)msg+=`<p>Before: <b>${b}</b> → After: <b>${a}</b> (${a-b>=0?"+":""}${a-b})</p>`;
+  msg+=`<p class="src">Answers: ${Q.map((x,i)=>(i+1)+". "+x.o[x.a]).join(" · ")}</p>`;
+ }
  const r=document.getElementById("result");r.innerHTML=msg;r.classList.add("show");r.scrollIntoView({behavior:"smooth"});
 };
+document.getElementById("reset").onclick=()=>{localStorage.removeItem("tcg2_before");localStorage.removeItem("tcg2_after");draw();bB.click();const r=document.getElementById("result");r.classList.remove("show");window.scrollTo(0,0)};
 </script>
 
 <footer class="site"><div class="wrap"><b>Ashton O'Neal</b> · BMIS 235 Final Project · The Changing Game: NIL, the Transfer Portal &amp; the Future of College Sports</div></footer>
