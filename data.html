@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Numbers · The Changing Game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">The Changing <span>Game</span></a><nav><a href="index.html">Home</a><a href="learn.html">NIL & the Portal</a><a href="data.html" class="on">The Numbers</a><a href="cases.html">Money vs. Loyalty</a><a href="check.html">Check Yourself</a><a href="presentation.html">Presentation</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Analytics</p>
+<h1>The numbers</h1>
+<p>What the data says about how much players move, how much money is involved, and how transfers actually turn out.</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>More players are leaving every year</h2>
+<div class="card">
+<h3>Division I men's basketball: players entering the portal</h3>
+<div id="mbb"></div>
+<p class="src">Source: Front Office Sports / Verbal Commits. Different trackers use different cutoff dates, so totals can be off by a few players.</p>
+</div>
+<div class="grid g3" style="margin-top:1.1rem">
+<div class="card"><div class="stat">+41%</div><p>growth in men's basketball portal entries from 2022 to 2025 (1,650 → 2,320).</p></div>
+<div class="card"><div class="stat">3,284</div><p>FBS football players entered the portal in the 2022-23 cycle, a record at the time.</p><p class="src">Source: Axios</p></div>
+<div class="card"><div class="stat">11,000<small>+</small></div><p>football players across all NCAA divisions entered the portal in 2023-24.</p><p class="src">Source: On3 / NCAA reporting</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Follow the money</h2>
+<div class="grid g3">
+<div class="card"><div class="stat">$20.5M</div><p>the most a school could share directly with its athletes in 2025-26, under the House settlement. Expected to rise each year.</p><p class="src">Source: CBS Sports, NCSL</p></div>
+<div class="card"><div class="stat">$127M</div><p>in outside NIL deals cleared by NIL Go in its first six months (17,321 deals, June–Dec 2025).</p><p class="src">Source: College Sports Commission</p></div>
+<div class="card"><div class="stat">~75%</div><p>of revenue-sharing money is expected to go to football, with about 15% to men's basketball.</p><p class="src">Source: settlement projections reported by CBS Sports</p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Does transferring pay off?</h2>
+<p>The NCAA's new Transfer Outcomes Dashboard (December 2026) tracks what happened to players after they entered the portal.</p>
+<div class="card">
+<div class="bar-row"><b>80%</b><div class="bar navy" style="width:80%"></div><span class="src">FBS</span></div>
+<p style="margin-top:0">of FBS football players who entered the portal landed at another NCAA school, the highest rate in four years of data.</p>
+<div class="bar-row"><b>29%</b><div class="bar" style="width:29%"></div><span class="src">MBB</span></div>
+<p style="margin-top:0">of Division I men's basketball players who entered the portal in 2025-26 <b>did not</b> play at another NCAA school.</p>
+<div class="bar-row"><b>60%</b><div class="bar" style="width:60%;background:var(--red)"></div><span class="src">FB</span></div>
+<p style="margin-top:0">of football players who moved up to a power-conference school played in <b>fewer</b> games there (per CBS Sports' read of the dashboard).</p>
+</div>
+<div class="note" style="margin-top:1.1rem"><b>Takeaway:</b> the portal is a big gamble. More money and a bigger stage are possible, but a lot of players end up with less playing time, or no team at all.</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src" style="font-size:.92rem">
+<li><a href="https://ncaa.org/transferdata">NCAA Transfer Outcomes Dashboards</a> · <a href="https://ncaa.org/news/ncaa-launches-transfer-outcomes-dashboard-to-help-student-athletes-make-informed-decisions">NCAA announcement</a></li>
+<li><a href="https://cbssports.com/college-football/news/ncaa-transfer-dashboard-portal-playing-time">CBS Sports: transfer dashboard and playing time</a></li>
+<li><a href="https://frontofficesports.com/ncaa-transfer-portal-hits-record-numbers-again">Front Office Sports: portal hits record numbers again</a></li>
+<li><a href="https://www.axios.com/2023/05/11/ncaa-football-transfer-portal-record">Axios: football transfer portal record</a></li>
+<li><a href="https://www.cbssports.com/college-football/news/house-v-ncaa-settlement-approved-landmark-decision-opens-door-for-revenue-sharing-in-college-athletics">CBS Sports: House v. NCAA settlement approved</a></li>
+<li><a href="https://www.ncsl.org/resources/details/what-the-ncaa-settlement-means-for-colleges-and-state-legislatures">NCSL: what the NCAA settlement means</a></li>
+<li><a href="https://assets.tina.io/29b83311-e587-42b1-861e-87ebde9aa253/NIL%20Deal%20Flow%20Report%20-%201.12.26.pdf">College Sports Commission: NIL Deal Flow Report (Jan 2026)</a></li>
+</ul>
+</div></section>
+<script>
+const d=[["2022",1650],["2023",1724],["2024",2083],["2025",2320]],m=2500;
+document.getElementById("mbb").innerHTML=d.map(([y,v])=>`<div class="bar-row"><b>${y}</b><div class="bar navy" style="width:${v/m*100}%"></div><span>${v.toLocaleString()}</span></div>`).join("");
+</script>
+
+<footer class="site"><div class="wrap"><b>[YOUR NAME]</b> · BMIS 235 Final Project · The Changing Game: NIL, the Transfer Portal &amp; the Future of College Sports</div></footer>
+</body>
+</html>

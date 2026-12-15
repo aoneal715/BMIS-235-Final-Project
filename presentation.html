@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation · The Changing Game</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:var(--navy);color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.slide{flex:1;max-width:1180px;margin:0 auto;padding:2.5rem 2rem;width:100%;display:flex;flex-direction:column}
+.top h1{font-size:clamp(2rem,4.5vw,3.2rem);margin:0}
+.top p{color:var(--gold);margin:.2rem 0 0;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;margin-top:2.2rem;flex:1}
+.prob{align-self:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.6rem}
+.prob dt{color:var(--gold);font-weight:800;margin-top:1.1rem}.prob dt:first-child{margin-top:0}
+.prob dd{margin:.25rem 0 0;font-size:1.12rem;color:#e7ecf5}
+.cards{display:grid;gap:1.2rem;align-content:start}
+.cards a{display:block;background:#fff;color:var(--ink);border-radius:16px;padding:1.6rem;text-decoration:none;transition:transform .15s}
+.cards a:hover{transform:translateY(-4px)}
+.cards span{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.cards h2{margin:.3rem 0 .4rem;color:var(--navy)}
+.cards p{margin:0;color:var(--muted)}
+.todo{color:#6b5414}
+.back{color:#cfd7e6;font-size:.85rem;margin-top:1.5rem}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="slide">
+<div class="top"><p>BMIS 235 · Final Project · The Changing Game</p><h1>[YOUR NAME]</h1></div>
+<div class="cols">
+<div class="prob"><dl>
+<dt>The problem</dt><dd><span class="todo">[Same words as the top of your home page]</span></dd>
+<dt>How I found it</dt><dd><span class="todo">[Same words as the top of your home page]</span></dd>
+<dt>What "fixed" looks like</dt><dd><span class="todo">[Same words as the top of your home page]</span></dd>
+</dl></div>
+<div class="cards">
+<a href="cases.html"><span>The solution</span><h2>The Changing Game →</h2><p>A fan's guide to NIL and the transfer portal: the basics, the numbers, and a "why did they move?" game with real players.</p></a>
+<a href="takeaways.html"><span>Takeaways</span><h2>What I learned →</h2><p>What this made me think, my biggest lesson, and the hardest part.</p></a>
+</div>
+</div>
+<p class="back"><a href="index.html" style="color:#cfd7e6">← Back to the site</a></p>
+</div>
+</body>
+</html>
