@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money vs. Loyalty · The Changing Game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="index.html">The Changing <span>Game</span></a><nav><a href="index.html">Home</a><a href="learn.html">NIL & the Portal</a><a href="data.html">The Numbers</a><a href="cases.html" class="on">Money vs. Loyalty</a><a href="check.html">Check Yourself</a><a href="presentation.html">Presentation</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Interactive</p>
+<h1>Money vs. loyalty: why did they move?</h1>
+<p>Six real players. For each one, guess the <b>main</b> reason they left, or whether they stayed. Then see what happened.</p>
+</div></div>
+<section><div class="wrap">
+<div class="card" style="margin-bottom:1.1rem"><b>Your score: <span id="score">0</span> / <span id="total">0</span></b> <span class="src">· Most fans guess "money" for everyone. Do you?</span></div>
+<div id="cases" class="grid g2"></div>
+<div class="note" style="margin-top:1.3rem" id="summary"><b>The pattern:</b> money matters, and in some cases it's clearly part of the story. But coaches, playing time, a bigger stage, and home pull just as hard. "Disloyal" is usually too simple.</div>
+</div></section>
+<script>
+const R=["Money / NIL","Followed a coach","Bigger stage / opportunity","Stayed loyal"];
+const cases=[
+{n:"Nico Iamaleava",s:"Football · QB",m:"Tennessee → UCLA (2025)",a:"Money / NIL",t:"In April 2025, ESPN reported his camp wanted his NIL deal raised from about $2.4M to $4M a year. He missed practice before the spring game, Tennessee moved on, and he transferred to UCLA, near his hometown. He later called the money reports false and said family drove the move.",x:"Even the clearest \"money\" case has another side: home and family."},
+{n:"Caleb Williams",s:"Football · QB",m:"Oklahoma → USC (2022)",a:"Followed a coach",t:"When head coach Lincoln Riley left Oklahoma for USC, Williams followed him through the portal. He won the Heisman Trophy in his first season at USC.",x:"Loyalty to a coach can beat loyalty to a school."},
+{n:"Cam Ward",s:"Football · QB",m:"Incarnate Word → Washington State → Miami",a:"Bigger stage / opportunity",t:"Ward went from an FCS school to Washington State (following his coach), then to Miami in 2024 for a bigger stage. He became the No. 1 pick in the 2025 NFL Draft.",x:"The portal can turn an unknown player into a top pick."},
+{n:"Zach Edey",s:"Basketball · C",m:"Purdue (2020–2024)",a:"Stayed loyal",t:"Edey stayed at Purdue all four seasons (2020–2024) while NIL money took off around him, won national player of the year twice, and led Purdue to the 2024 national championship game.",x:"Loyalty still happens, and it can pay off."},
+{n:"Shedeur Sanders",s:"Football · QB",m:"Jackson State → Colorado (2022)",a:"Followed a coach",t:"When his father, Deion Sanders, left Jackson State to coach Colorado, Shedeur transferred with him and became one of the most marketable players in college football.",x:"Coach, family and a bigger brand all at once."},
+{n:"Carson Beck",s:"Football · QB",m:"Georgia → Miami (2025)",a:"Money / NIL",t:"After an elbow injury ended his 2024 season, Beck entered the portal and chose Miami on what was widely reported as one of the biggest NIL packages in the sport.",x:"A veteran using one last year of eligibility to cash in."}
+];
+let score=0,done=0;
+document.getElementById("total").textContent=cases.length;
+const box=document.getElementById("cases");
+cases.forEach((c,i)=>{
+ const el=document.createElement("div");el.className="card";
+ el.innerHTML=`<span class="pill">${c.s}</span><h3>${c.n}</h3><p style="margin:.2rem 0" class="src">${c.m}</p><div class="choices">${R.map(r=>`<button>${r}</button>`).join("")}</div><div class="reveal"><p style="margin:.3rem 0"><b>Main reason: ${c.a}.</b> ${c.t}</p><p class="src" style="margin:0"><b>Lesson:</b> ${c.x}</p></div>`;
+ const btns=[...el.querySelectorAll("button")];
+ btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>{x.disabled=true;if(x.textContent===c.a)x.classList.add("right")});
+  if(b.textContent===c.a)score++;else b.classList.add("wrong");
+  done++;document.getElementById("score").textContent=score;
+  el.querySelector(".reveal").classList.add("show");
+ });
+ box.appendChild(el);
+});
+</script>
+
+<footer class="site"><div class="wrap"><b>[YOUR NAME]</b> · BMIS 235 Final Project · The Changing Game: NIL, the Transfer Portal &amp; the Future of College Sports</div></footer>
+</body>
+</html>
